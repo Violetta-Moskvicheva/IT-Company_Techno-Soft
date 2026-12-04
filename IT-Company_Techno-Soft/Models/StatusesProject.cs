@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace IT_Company_Techno_Soft;
+namespace IT_Company_Techno_Soft.Models;
 
 public partial class StatusesProject
 {

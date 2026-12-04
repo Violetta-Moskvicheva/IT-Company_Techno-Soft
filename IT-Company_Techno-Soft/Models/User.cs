@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace IT_Company_Techno_Soft;
+namespace IT_Company_Techno_Soft.Models;
 
 public partial class User
 {
@@ -17,7 +17,7 @@ public partial class User
 
     public string Email { get; set; } = null!;
 
-    public virtual JobTitle IdJobTitleNavigation { get; set; } = null!;
+    public virtual JobTitle JobTitle { get; set; } = null!;
 
     public virtual ICollection<ProjectAssignment> ProjectAssignments { get; set; } = new List<ProjectAssignment>();
 

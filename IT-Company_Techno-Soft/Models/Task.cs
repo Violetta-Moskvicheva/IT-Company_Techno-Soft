@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace IT_Company_Techno_Soft;
+namespace IT_Company_Techno_Soft.Models;
 
 public partial class Task
 {
@@ -23,11 +23,11 @@ public partial class Task
 
     public DateOnly DateExecute { get; set; }
 
-    public virtual User IdExecuterNavigation { get; set; } = null!;
+    public virtual User User { get; set; } = null!;
 
-    public virtual Priority IdPriorityNavigation { get; set; } = null!;
+    public virtual Priority Priority { get; set; } = null!;
 
-    public virtual Project IdProjectNavigation { get; set; } = null!;
+    public virtual Project Project { get; set; } = null!;
 
-    public virtual StatusesTask IdStatusTaskNameNavigation { get; set; } = null!;
+    public virtual StatusesTask StatusesTask { get; set; } = null!;
 }

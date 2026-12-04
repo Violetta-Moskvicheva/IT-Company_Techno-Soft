@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace IT_Company_Techno_Soft;
+namespace IT_Company_Techno_Soft.Models;
 
 public partial class ProjectAssignment
 {
@@ -13,9 +13,9 @@ public partial class ProjectAssignment
 
     public int IdRoleInProject { get; set; }
 
-    public virtual User IdEmployeeNavigation { get; set; } = null!;
+    public virtual User User { get; set; } = null!;
 
-    public virtual Project IdProjectNavigation { get; set; } = null!;
+    public virtual Project Project { get; set; } = null!;
 
-    public virtual RoleInProject IdRoleInProjectNavigation { get; set; } = null!;
+    public virtual RoleInProject RoleInProject { get; set; } = null!;
 }

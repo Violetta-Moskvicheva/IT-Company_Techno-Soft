@@ -2,7 +2,7 @@
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-namespace IT_Company_Techno_Soft;
+namespace IT_Company_Techno_Soft.Models;
 
 public partial class ItCompanyDbContext : DbContext
 {
@@ -75,12 +75,12 @@ public partial class ItCompanyDbContext : DbContext
             entity.Property(e => e.Image).HasColumnName("image");
             entity.Property(e => e.NameProject).HasColumnName("name_project");
 
-            entity.HasOne(d => d.IdManagerProjectNavigation).WithMany(p => p.Projects)
+            entity.HasOne(d => d.User).WithMany(p => p.Projects)
                 .HasForeignKey(d => d.IdManagerProject)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("projects_id_manager_project_fkey");
 
-            entity.HasOne(d => d.IdStatusProjectNameNavigation).WithMany(p => p.Projects)
+            entity.HasOne(d => d.StatusesProject).WithMany(p => p.Projects)
                 .HasForeignKey(d => d.IdStatusProjectName)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("projects_id_status_project_name_fkey");
@@ -97,17 +97,17 @@ public partial class ItCompanyDbContext : DbContext
             entity.Property(e => e.IdProject).HasColumnName("id_project");
             entity.Property(e => e.IdRoleInProject).HasColumnName("id_role_in_project");
 
-            entity.HasOne(d => d.IdEmployeeNavigation).WithMany(p => p.ProjectAssignments)
+            entity.HasOne(d => d.User).WithMany(p => p.ProjectAssignments)
                 .HasForeignKey(d => d.IdEmployee)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("project_assignments_id_employee_fkey");
 
-            entity.HasOne(d => d.IdProjectNavigation).WithMany(p => p.ProjectAssignments)
+            entity.HasOne(d => d.Project).WithMany(p => p.ProjectAssignments)
                 .HasForeignKey(d => d.IdProject)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("project_assignments_id_project_fkey");
 
-            entity.HasOne(d => d.IdRoleInProjectNavigation).WithMany(p => p.ProjectAssignments)
+            entity.HasOne(d => d.RoleInProject).WithMany(p => p.ProjectAssignments)
                 .HasForeignKey(d => d.IdRoleInProject)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("project_assignments_id_role_in_project_fkey");
@@ -161,22 +161,22 @@ public partial class ItCompanyDbContext : DbContext
             entity.Property(e => e.IdStatusTaskName).HasColumnName("id_status_task_name");
             entity.Property(e => e.NameTask).HasColumnName("name_task");
 
-            entity.HasOne(d => d.IdExecuterNavigation).WithMany(p => p.Tasks)
+            entity.HasOne(d => d.User).WithMany(p => p.Tasks)
                 .HasForeignKey(d => d.IdExecuter)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("tasks_id_executer_fkey");
 
-            entity.HasOne(d => d.IdPriorityNavigation).WithMany(p => p.Tasks)
+            entity.HasOne(d => d.Priority).WithMany(p => p.Tasks)
                 .HasForeignKey(d => d.IdPriority)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("tasks_id_priority_fkey");
 
-            entity.HasOne(d => d.IdProjectNavigation).WithMany(p => p.Tasks)
+            entity.HasOne(d => d.Project).WithMany(p => p.Tasks)
                 .HasForeignKey(d => d.IdProject)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("tasks_id_project_fkey");
 
-            entity.HasOne(d => d.IdStatusTaskNameNavigation).WithMany(p => p.Tasks)
+            entity.HasOne(d => d.StatusesTask).WithMany(p => p.Tasks)
                 .HasForeignKey(d => d.IdStatusTaskName)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("tasks_id_status_task_name_fkey");
@@ -195,7 +195,7 @@ public partial class ItCompanyDbContext : DbContext
             entity.Property(e => e.LastName).HasColumnName("last_name");
             entity.Property(e => e.MiddleName).HasColumnName("middle_name");
 
-            entity.HasOne(d => d.IdJobTitleNavigation).WithMany(p => p.Users)
+            entity.HasOne(d => d.JobTitle).WithMany(p => p.Users)
                 .HasForeignKey(d => d.IdJobTitle)
                 .OnDelete(DeleteBehavior.ClientSetNull)
                 .HasConstraintName("users_id_job_title_fkey");

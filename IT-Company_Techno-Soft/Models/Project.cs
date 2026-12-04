@@ -1,7 +1,7 @@
 ﻿using System;
 using System.Collections.Generic;
 
-namespace IT_Company_Techno_Soft;
+namespace IT_Company_Techno_Soft.Models;
 
 public partial class Project
 {
@@ -19,9 +19,9 @@ public partial class Project
 
     public DateOnly DateStart { get; set; }
 
-    public virtual User IdManagerProjectNavigation { get; set; } = null!;
+    public virtual User User { get; set; } = null!;
 
-    public virtual StatusesProject IdStatusProjectNameNavigation { get; set; } = null!;
+    public virtual StatusesProject StatusesProject { get; set; } = null!;
 
     public virtual ICollection<ProjectAssignment> ProjectAssignments { get; set; } = new List<ProjectAssignment>();
 
